@@ -1,0 +1,19 @@
+{
+  "foreign": {
+    "downcalls": [
+      {"returnType": "jint", "parameterTypes": ["jlong"]},
+      {"returnType": "jint", "parameterTypes": ["jlong"], "options": {"critical": {"allowHeapAccess": false}}},
+      {"returnType": "jlong", "parameterTypes": ["jlong"]},
+      {"returnType": "void", "parameterTypes": ["jlong"]},
+      {"returnType": "jint", "parameterTypes": ["jlong", "jint"]},
+      {"returnType": "jint", "parameterTypes": ["jlong", "jlong", "jlong", "jint", "jlong"]},
+      {"returnType": "jint", "parameterTypes": ["jlong", "jlong", "jint", "jlong", "jlong", "jlong", "jint"]},
+      {"returnType": "jlong", "parameterTypes": ["jlong", "jint"]},
+      {"returnType": "jlong", "parameterTypes": ["jlong", "jint", "jint"], "options": {"critical": {"allowHeapAccess": false}}},
+      {"returnType": "jint", "parameterTypes": ["jlong", "jint", "jint"], "options": {"critical": {"allowHeapAccess": false}}},
+      {"returnType": "jint", "parameterTypes": ["jint"]},
+      {"returnType": "jint", "parameterTypes": ["jint", "jint", "jint", "jlong"]},
+      {"returnType": "jint", "parameterTypes": ["jint", "jlong", "jint", "jint"], "options": {"captureCallState": true}}
+    ]
+  }
+}

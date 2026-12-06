@@ -1,0 +1,4 @@
+t_both/src/Both.java:2: error: codegen I/O failed: javax.annotation.processing.FilerException: Attempt to recreate a file for type BothReader
+@PgType @PgQuery("SELECT x FROM both WHERE x = $1") public record Both(int x) {}
+                                                           ^
+1 error

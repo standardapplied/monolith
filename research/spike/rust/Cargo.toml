@@ -1,0 +1,23 @@
+[package]
+name = "bench"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tokio-postgres = { version = "0.7", features = ["with-uuid-1"] }
+deadpool-postgres = "0.14"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+aes-gcm = "0.10"
+sha2 = "0.10"
+rand = "0.9"
+uuid = { version = "1", features = ["v4"] }
+hdrhistogram = { version = "7", default-features = false }
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,4 @@
+t_typeuse/src/Tagged.java:2: error: @PgType Tagged: unsupported component type 'java.lang.@Tagged.NonNull String' for 'name'. Supported: UUID, String, byte[], int, long, short, boolean, double, float, LocalDate, LocalTime, LocalDateTime, Instant, OffsetDateTime.
+@PgType public record Tagged(@Tagged.NonNull String name) {
+               ^
+1 error

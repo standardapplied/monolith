@@ -1,0 +1,19 @@
+q_Quoted/out/gen/t/QuotedInvalidation.java:13: error: '}' expected
+  private static final String[] TABLES = {""Tasks""};
+                                            ^
+q_Quoted/out/gen/t/QuotedInvalidation.java:13: error: <identifier> expected
+  private static final String[] TABLES = {""Tasks""};
+                                                 ^
+q_Quoted/out/gen/t/QuotedInvalidation.java:22: error: not a statement
+      case ""Tasks"": return valuesOf.apply("board_id");
+             ^
+q_Quoted/out/gen/t/QuotedInvalidation.java:22: error: ';' expected
+      case ""Tasks"": return valuesOf.apply("board_id");
+                  ^
+q_Quoted/out/gen/t/QuotedInvalidation.java:26: error: class, interface, enum, or record expected
+}
+^
+q_Quoted/out/gen/t/QuotedInvalidation.java:1: error: compact source file should not have package declaration
+package t;
+^
+6 errors

@@ -1,0 +1,4 @@
+t_path/src/Trav.java:2: error: codegen I/O failed: java.nio.file.NoSuchFileException: t_path/out/sql/../../escaped.sql
+@PgType("../../escaped") public record Trav(int n) {}
+                                ^
+1 error

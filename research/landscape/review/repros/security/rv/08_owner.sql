@@ -1,0 +1,25 @@
+SET ROLE mono_owner;
+BEGIN;
+SELECT count(*) AS audit_before FROM acct_audit;
+TRUNCATE acct;
+ALTER TABLE acct DISABLE TRIGGER acct_audit_write;
+ALTER TABLE acct NO FORCE ROW LEVEL SECURITY;
+INSERT INTO acct VALUES (gen_random_uuid(), 'acme', 31337), (gen_random_uuid(), 'globex', 31337);
+SELECT count(*) AS owner_sees_all_tenants FROM acct;
+SELECT count(*) AS audit_after_truncate_and_unaudited_inserts FROM acct_audit;
+UPDATE acct_audit SET actor = 'x';
+ROLLBACK;
+BEGIN;
+ALTER TABLE acct_audit DISABLE TRIGGER acct_audit_guard;
+UPDATE acct_audit SET actor = 'rewritten';
+DELETE FROM acct_audit WHERE audit_id > 2;
+SELECT audit_id, actor FROM acct_audit;
+ROLLBACK;
+\echo === view owned by the owner: is RLS still applied for the app role?
+CREATE VIEW acct_v AS SELECT * FROM acct; GRANT SELECT ON acct_v TO mono_app;
+RESET ROLE;
+CREATE VIEW acct_su_v AS SELECT * FROM acct; GRANT SELECT ON acct_su_v TO mono_app;
+SET ROLE mono_app;
+SELECT count(*) AS via_owner_view_no_tenant FROM acct_v;
+SELECT org, balance FROM acct_su_v;
+RESET ROLE; DROP VIEW acct_v, acct_su_v;

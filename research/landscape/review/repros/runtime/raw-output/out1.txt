@@ -1,0 +1,93 @@
+RV|txTextColumn| 40001 raised through Pg.textColumn: attempts=1 result=Failure[sqlstate=-] textColumn failed: ERROR:  conflict
+NOTICE:  role "rv_tmp" does not exist, skipping
+RV|poolSlotLost| release during outage: THROWN RuntimeException: connect failed: connection to server at "localhost" (::1), port 5441 failed: FATAL:  role "rv_tmp" is not permitted to log in
+RV|poolSlotLost| lease after the database is reachable again: Failure[sqlstate=-] pool exhausted, no connection available within PT0.5S
+RV|poolSlotLost| lease after the database is reachable again: Failure[sqlstate=-] pool exhausted, no connection available within PT0.5S
+RV|poolSlotLost| lease after the database is reachable again: Failure[sqlstate=-] pool exhausted, no connection available within PT0.5S
+NOTICE:  table "monolith_migrations" does not exist, skipping
+NOTICE:  table "monolith_repeatable" does not exist, skipping
+NOTICE:  table "rv_def" does not exist, skipping
+RV|migratorCommit| migration whose error surfaces at COMMIT: THROWN RuntimeException: exec failed (7): ERROR:  duplicate key value violates unique constraint "rv_def_uq"
+NOTICE:  table "rv_def" does not exist, skipping
+RV|txNull| work returns null: THROWN NullPointerException: Cannot invoke "monolith.pg.runtime.Result.isSuccess()" because "<local3>" is null; transactionStatus after (0 = idle): 2
+RV|poolDoubleRelease| two concurrent leases share one PGconn: true (b still leased: true)
+RV|poolDoubleRelease| releasing b into the now-full queue: accepted
+NOTICE:  role "rv_limited" does not exist, skipping
+RV|sessionState| same physical connection: true
+RV|sessionState| current_user=[postgres]
+RV|sessionState| app.tenant_id=[]
+RV|sessionState| search_path=["$user", public]
+RV|sessionState| statement_timeout=[0]
+RV|sessionState| temp table=[f]
+RV|sessionState| advisory locks held=[0]
+RV|sessionState| listening=[0]
+RV|sessionState| user prepared statement survives=[tenant-A secret]
+RV|sessionState| notifications queued for previous lessee, drained by next=1
+RV|numeric| values that disagree with the server: []
+RV|numeric| NaN from the server: THROWN UnsupportedOperationException: numeric NaN/Infinity has no BigDecimal representation
+RV|arrays| SELECT ARRAY[1, NULL, 3]::int4[] -> THROWN IllegalStateException: int4[] element length -1
+RV|arrays| SELECT ARRAY[[1,2],[3,4]]::int4[] -> THROWN IllegalStateException: int4[] element length 2
+RV|arrays| SELECT '[5:6]={7,8}'::int4[] -> [7, 8]
+RV|arrays| 2-D text[] -> THROWN BufferUnderflowException: null
+NOTICE:  table "rv_types" does not exist, skipping
+RV|typeConfusion| bind(String "1234" -> int, Integer 1 -> real, Integer 7 -> date, Long -> timestamptz): Success stored: [825373492 | 1e-45 | 2000-01-08 | 2000-01-02 00:00:00]
+RV|typeConfusion| String "abcdefgh" compared to a bigint column: Success
+RV|typeConfusion| Integer 5 compared to a bigint column: Failure[sqlstate=08P01] execParams failed (7): ERROR:  insufficient data left in message
+RV|varargs| bind(arena, new String[]{"a","b"}) parameter count: 2; bind(arena, new int[]{1,2}) parameter count: 1
+RV|varargs| List.of(1, null-containing): THROWN NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because the return value of "java.util.List.get(int)" is null
+RV|idleKilled| first statement on a leased connection whose backend died while idle: Failure[sqlstate=] exec failed (7): server closed the connection unexpectedly
+NOTICE:  table "monolith_migrations" does not exist, skipping
+NOTICE:  table "monolith_repeatable" does not exist, skipping
+NOTICE:  table "rv_race" does not exist, skipping
+RV|migratorConcurrent| two instances migrating at startup: [Failure[sqlstate=23505] could not create the monolith_migrations tracking tables: exec failed (7): ERROR:  duplicate key value violates unique constraint "pg_type_typname_nsp_index", Success]; rows from the migration: [1]
+NOTICE:  table "rv_nul" does not exist, skipping
+RV|nul| exec("SELECT 1\0 this is not sql"): Success
+RV|nul| textColumnParam with key "EU\0-other-tenant": [EU]
+NOTICE:  table "rv_aborted" does not exist, skipping
+RV|txAborted| Tx result: Success value=saved; events=[TransactionCommitted[attempts=1]]; rows persisted: [0]
+RV|cacheAddressReuse| try 0: first=Success; new connection at the same address: Failure[sqlstate=26000] execPrepared monolith_p1 failed (7): ERROR:  prepared statement "monolith_p1" does not exist (reused=1)
+NOTICE:  table "monolith_migrations" does not exist, skipping
+NOTICE:  table "monolith_repeatable" does not exist, skipping
+NOTICE:  table "rv_zero" does not exist, skipping
+NOTICE:  table "rv_def" does not exist, skipping
+NOTICE:  table "rv_race" does not exist, skipping
+NOTICE:  relation "monolith_migrations" already exists, skipping
+NOTICE:  relation "monolith_repeatable" already exists, skipping
+RV|migratorZero| migrate([version 0]) -> Outcome[appliedVersions=[], appliedRepeatables=[]]; table created: [f]; status problems: Status[applied=[], pending=[], problems=[]]
+NOTICE:  table "rv_zero" does not exist, skipping
+RV|cacheAfterDeallocate| first: Success
+RV|cacheAfterDeallocate| lease 1 after a lessee ran DISCARD ALL: Failure[sqlstate=26000] execPrepared monolith_p2 failed (7): ERROR:  prepared statement "monolith_p2" does not exist
+RV|cacheAfterDeallocate| lease 2 after a lessee ran DISCARD ALL: Failure[sqlstate=26000] execPrepared monolith_p2 failed (7): ERROR:  prepared statement "monolith_p2" does not exist
+RV|cacheAfterDeallocate| lease 3 after a lessee ran DISCARD ALL: Failure[sqlstate=26000] execPrepared monolith_p2 failed (7): ERROR:  prepared statement "monolith_p2" does not exist
+RV|observerLeak| lease with a throwing observer: THROWN IllegalStateException: observer bug; next lease: Failure[sqlstate=-] pool exhausted, no connection available within PT0.3S
+NOTICE:  table "rv_ddl" does not exist, skipping
+RV|cacheAfterDdl| before DDL: Success
+RV|cacheAfterDdl| lease 1 after ALTER TABLE ADD COLUMN: Failure[sqlstate=0A000] execPrepared monolith_p3 failed (7): ERROR:  cached plan must not change result type
+RV|cacheAfterDdl| lease 2 after ALTER TABLE ADD COLUMN: Failure[sqlstate=0A000] execPrepared monolith_p3 failed (7): ERROR:  cached plan must not change result type
+RV|cacheAfterDdl| lease 3 after ALTER TABLE ADD COLUMN: Failure[sqlstate=0A000] execPrepared monolith_p3 failed (7): ERROR:  cached plan must not change result type
+RV|cacheAfterDdl| replacedCount=0
+column number 1 is out of range 0..0
+RV|bridge| reader expects 2 columns, query returns 1: no error, null bitmap=10
+row number 7 is out of range 0..0
+row number 7 is out of range 0..0
+RV|bridge| row index past the end: no error, null bitmap=11
+RV|bridge| float8 column read through an 8-byte (long) slot: accepted, long value=4609434218613702656
+NOTICE:  table "rv_nested" does not exist, skipping
+WARNING:  there is already a transaction in progress
+WARNING:  there is no transaction in progress
+RV|txNested| outer result: Failure[sqlstate=-] outer work fails, everything must roll back; rows persisted: [1,2,3]
+
+Test run finished after 3095 ms
+[         2 containers found      ]
+[         0 containers skipped    ]
+[         2 containers started    ]
+[         0 containers aborted    ]
+[         2 containers successful ]
+[         0 containers failed     ]
+[        21 tests found           ]
+[         0 tests skipped         ]
+[        21 tests started         ]
+[         0 tests aborted         ]
+[        21 tests successful      ]
+[         0 tests failed          ]
+

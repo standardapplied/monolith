@@ -1,0 +1,4 @@
+t_seg/out/gen/ChunkReader.java:37: error: method bytes() is already defined in record ChunkReader
+  public byte[] bytes() { return seg.toArray(ValueLayout.JAVA_BYTE); }
+                ^
+1 error

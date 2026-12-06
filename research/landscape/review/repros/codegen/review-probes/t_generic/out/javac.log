@@ -1,0 +1,4 @@
+t_generic/src/Box.java:2: error: @PgType Box: unsupported component type 'T' for 'value'. Supported: UUID, String, byte[], int, long, short, boolean, double, float, LocalDate, LocalTime, LocalDateTime, Instant, OffsetDateTime.
+@PgType public record Box<T>(T value, int n) {}
+               ^
+1 error

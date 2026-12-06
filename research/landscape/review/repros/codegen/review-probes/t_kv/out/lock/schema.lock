@@ -1,0 +1,8 @@
+# schema.lock, GENERATED. Commit this file.
+# CI fails the build if it changes without an intentional update,
+# which would mean a @PgType component was reordered, retyped, or its
+# nullability changed.
+
+projection k_v (record KV) fixed_size=16 null_bitmap_bytes=0
+  0 k             text         off=0    width=var(off@0,len@4)     NOT NULL  java=java.lang.String
+  1 v             text         off=8    width=var(off@8,len@12)    NOT NULL  java=java.lang.String

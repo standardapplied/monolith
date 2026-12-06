@@ -1,0 +1,4 @@
+t_unsupported/src/Bad.java:2: error: @PgType Bad: unsupported component type 'java.util.Optional<java.lang.String>' for 'a'. Supported: UUID, String, byte[], int, long, short, boolean, double, float, LocalDate, LocalTime, LocalDateTime, Instant, OffsetDateTime.
+@PgType public record Bad(Optional<String> a, UUID[] b, Bad.Color c, char d, byte e, List<String> f, java.sql.Timestamp g) { enum Color {R} }
+               ^
+1 error

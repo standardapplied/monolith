@@ -1,0 +1,9 @@
+# schema.lock, GENERATED. Commit this file.
+# CI fails the build if it changes without an intentional update,
+# which would mean a @PgType component was reordered, retyped, or its
+# nullability changed.
+
+type doc (record Doc) fixed_size=33 null_bitmap_bytes=1
+  0 id            uuid         off=1    width=16                   NOT NULL  java=java.util.UUID
+  1 title         text         off=17   width=var(off@17,len@21)   NOT NULL  java=java.lang.String
+  2 body          text         off=25   width=var(off@25,len@29)   NULL      java=java.lang.String

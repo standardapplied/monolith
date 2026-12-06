@@ -1,0 +1,10 @@
+t_nested/src/Outer.java:3: error: class Outer clashes with package of same name
+public class Outer { @PgType public record Inner(int x) {} }
+       ^
+t_nested/out/gen/app/Outer/InnerReader.java:1: error: package app.Outer clashes with class of same name
+package app.Outer;
+^
+t_nested/out/gen/app/Outer/InnerBuilder.java:1: error: package app.Outer clashes with class of same name
+package app.Outer;
+^
+3 errors

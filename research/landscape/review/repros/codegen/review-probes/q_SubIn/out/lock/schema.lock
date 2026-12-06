@@ -1,0 +1,7 @@
+# schema.lock, GENERATED. Commit this file.
+# CI fails the build if it changes without an intentional update,
+# which would mean a @PgType component was reordered, retyped, or its
+# nullability changed.
+
+projection sub_in (record t.SubIn) fixed_size=16 null_bitmap_bytes=0
+  0 id            uuid         off=0    width=16                   NOT NULL  java=java.util.UUID
